@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/dstrn.css">
+  <script src="/js/dstrn.js"></script>
+  <title>offline</title>
+
+  <style>
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+    .safearea{
+      padding-top: calc(2em + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(2em + env(safe-area-inset-bottom, 0px));
+    }
+  </style>
+</head>
+
+<body class="safearea bg-container flex-center">
+
+  <div class="flex-column g-2 text-center p-2">
+    <h1>no connection</h1>
+    <p class="text-content">
+      please check your internet connection and try again
+    </p>
+    <button onclick="location.reload()" class="btn btn-accent">retry</button>
+  </div>
+
+  <script>
+    // example native plugin usage
+    listen(document, 'DOMContentLoaded', async () => {
+      const batteryButton = select('#battery-check');
+      const batteryResult = select('#battery-result');
+
+      const battery = window.dNative && window.dNative.battery;
+      if (!battery) return;
+
+      const state = await battery.getState();
+      if (!state || !state.available) return;
+
+      console.log(state); // returns { state: string, level: float, scale: 1, available: true }
+    });
+  </script>
+</body>
+
+</html>

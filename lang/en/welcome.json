@@ -1,0 +1,9 @@
+{
+  "title": "welcome to dframework",
+  "documentation_title": "documentation",
+  "documentation_desc": "dframework has a detailed documentation covering every layer of the stack. everything from utility classes to component lifecycle is thoroughly explained. a must read before you build.",
+  "github_title": "github repository",
+  "github_desc": "browse the source, open issues, submit pull requests, and contribute to development.",
+  "community_title": "community",
+  "community_desc": "connect with others, share what you've made, get help, and keep up with news and releases."
+}

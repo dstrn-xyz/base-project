@@ -1,0 +1,53 @@
+name: release-sync
+
+on:
+  push:
+    tags:
+      - "v*"
+  repository_dispatch:
+    types: [release-sync]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: resolve version
+        id: ver
+        run: |
+          RAW="${{ github.event.client_payload.version || github.ref_name }}"
+          CLEAN="${RAW#v}"
+          echo "version=${CLEAN}" >> $GITHUB_OUTPUT
+          echo "tag=v${CLEAN}" >> $GITHUB_OUTPUT
+
+      - name: update package dependency
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.dependencies["dframework"] = "npm:@dstrn/framework@^${{ steps.ver.outputs.version }}";
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+
+      - name: commit and push sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add package.json
+          git commit -m "chore(release): sync dframework dependency to ^${{ steps.ver.outputs.version }}" || echo "no changes"
+          git push origin main || echo "push skipped"
+
+      - name: create github release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: base project ${{ steps.ver.outputs.tag }}
+          generate_release_notes: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

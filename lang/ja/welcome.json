@@ -1,0 +1,9 @@
+{
+  "title": "dframeworkへようこそ",
+  "documentation_title": "ドキュメント",
+  "documentation_desc": "dframeworkはスタックのすべてのレイヤーを網羅した詳細なドキュメントを提供しています。ユーティリティクラスからコンポーネントのライフサイクルまで詳しく解説されています。開発を始める前に必読です。",
+  "github_title": "githubリポジトリ",
+  "github_desc": "ソースコードの閲覧、issueの作成、プルリクエストの送信、開発への貢献ができます。",
+  "community_title": "コミュニティ",
+  "community_desc": "他の開発者とつながり、成果物を共有し、質問や最新情報の確認ができます。"
+}
