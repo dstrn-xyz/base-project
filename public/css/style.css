@@ -1,8 +1,16 @@
+html {
+  font-size: 16px;
+}
+
 html,
 body {
   width: 100%;
   position: relative;
   overflow-x: hidden;
+}
+
+main{
+  min-height: 100svh;
 }
 
 .bg {
@@ -322,4 +330,17 @@ body {
   .card-sm {
     min-height: unset;
   }
+}
+
+@media (min-width: 120rem) {
+  html { font-size: 24px; }
+  .welcome-grid { max-width: 1200px; }
+}
+@media (min-width: 160rem) {
+  html { font-size: 28px; }
+  .welcome-grid { max-width: 1800px; }
+}
+@media (min-width: 240rem) {
+  html { font-size: 42px; }
+  .welcome-grid { max-width: 2400px; }
 }
